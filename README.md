@@ -53,10 +53,13 @@ python src/03_analysis.py
 
 # 5. Build executive dashboard PNG and filterable stakeholder Excel workbook
 python src/build_reports.py
+
 Step 3: Interactive Exploration (Looker Studio, Jupyter & Excel)
 Explore the live interactive dashboard in Looker Studio using the link in Section 6 below.Open notebooks/01_cleaning.ipynb and notebooks/03_analysis.ipynb in JupyterLab, VS Code, or Google Colab to inspect interactive tables and statistical test outputs.
 Open reports/stakeholder_summary.xlsx in Microsoft Excel or Google Sheets to filter deals by Sector, Funding Stage, Market, or Ticket-Size Tier
-6. Executive Dashboard & ReportsLive Interactive Dashboard (Looker Studio): Open Business Funding Executive DashboardStatic Repository Preview: reports/dashboard.pngExecutive Summary & Slide Deck: reports/executive_summary.pdf | reports/slides.pdfInteractive Stakeholder Workbook: reports/stakeholder_summary.xlsx7. 
+6. Executive Dashboard & Reports
+Live Interactive Dashboard (Looker Studio): Open Business Funding Executive DashboardStatic Repository Preview: reports/dashboard.pngExecutive Summary & Slide Deck: reports/executive_summary.pdf | reports/slides.pdf
+Interactive Stakeholder Workbook: reports/stakeholder_summary.xlsx7. 
 Author & Portfolio LinksAuthor: Paula T. Ndirangu — Junior Data Analyst & Functional Development Specialist
 Location: Nairobi, Kenya
 Email: ndirangupaula@gmail.com

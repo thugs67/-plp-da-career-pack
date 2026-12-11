@@ -1,70 +1,29 @@
-Business Funding Analytics: Capital Allocation, Stage Progression & Sector Concentration
-1. Business Problem
-2. Private startup and SME funding decisions frequently rely on unadjusted market averages that are heavily distorted by upper-tail mega-rounds and inconsistent reporting. Without stage- and sector-adjusted benchmarks, investment committees and ecosystem analysts risk:
-3. Valuation Anchor Distortion: Over-estimating typical check sizes when upper-decile outliers pull arithmetic means far above median deal tickets.Misaligned Capital Allocation: Applying uniform funding caps across early-stage discovery rounds (Pre-Seed/Seed) and capital-intensive expansion rounds (Series A+), or across asset-heavy vs. software verticals.
-4. Data Hygiene & Lineage Gaps: Drawing conclusions from raw funding logs containing disguised nulls (N/A, Undisclosed, -), abbreviated currency strings (K, M, B), duplicate entries, and fragmented category labels.Objective: Build an end-to-end, audit-verified Python and SQLite analytics pipeline on Business Funding.csv to quantify capital concentration, test statistical differences across funding stages and sectors, and deliver self-service executive reporting artifacts.
-5. 2. Key FindingsSteep Power-Law Skew Demands Median Benchmarking: Arithmetic mean deal sizes are substantially inflated by upper-fence IQR outlier rounds (is_amount_outlier = 1). Evaluating deals against the 50th-percentile median ($P_{50}$) and interquartile range (IQR) provides an unbiased baseline for deal screening.
-   3. Statistically Significant Stage Progression ($p < 0.05$): Non-parametric Kruskal-Wallis H and Mann-Whitney U hypothesis tests confirm that Series A+ and Growth rounds command a statistically significant median ticket lift over Pre-Seed, Seed, and Grant rounds.Sector-Specific Capital Intensity ($p < 0.05$): Chi-Square tests of independence across top industry verticals and deal-size tiers (Micro <$500K, Seed/Early $500K–$5M, Growth/Mega >$5M) show that ticket-tier distribution depends significantly on sector—requiring sector-normalized screening multiples (implemented in sql/queries.sql).
-   4. Six-Dimension Quality Governance Eliminates Reporting Drift: Normalizing currency suffixes, unifying Title Case categoricals, removing exact duplicates, and isolating undisclosed records achieved 100% schema and primary-key integrity (deal_id) in data/business_funding.db.
-   5. 3. Tools & Tech StackData Engineering & Auditing: Python 3.11+, pandas, numpyRelational Warehouse & Querying: sqlite3 (SQLite 3 with indexed tables, views, CTEs, GROUP BY ... HAVING, INNER/LEFT JOIN, and window functions DENSE_RANK, LAG, NTILE, SUM() OVER)
-      4. Statistical Testing: scipy.stats (Kruskal-Wallis H-test, Mann-Whitney U test, Chi-Square test of independence)BI, Visualization & Stakeholder Reporting: Looker Studio (interactive dashboard), matplotlib, openpyxl (filterable multi-tab Excel workbook), Jupyter Notebooks / Google Colab4. Repository Structure├── data/
-│   ├── Business Funding.csv           # Raw input dataset (< 50 MB)
-│   ├── business_funding_clean.csv     # Standardized, deduplicated dataset
-│   ├── business_funding.db            # Indexed SQLite warehouse (funding_deals & audit tables)
-│   └── README.md                      # Data provenance, schema dictionary & Ethics/Privacy statement
-├── notebooks/
-│   ├── 01_cleaning.ipynb              # Six-dimension quality audit, cleaning log & SQLite loading
-│   └── 03_analysis.ipynb              # SQL execution (pd.read_sql), KPI scorecard & hypothesis tests
-├── sql/
-│   └── queries.sql                    # 6 commented analytical SQL queries (JOIN, HAVING, Window functions)
-├── src/
-│   ├── 01_cleaning.py                 # Standalone script for 6-dimension audit, cleaning & SQLite load
-│   ├── setup_sql.py                   # Explicit DDL schema setup, indexes, views & integrity checks
-│   ├── 02_eda.py                      # Univariate, bivariate & segmentation analysis + EDA charts
-│   ├── 03_analysis.py                 # Standalone SQL runner, KPI scorecard & statistical test suite
-│   └── build_reports.py               # Generates reports/dashboard.png & stakeholder_summary.xlsx
-├── reports/
-│   ├── dashboard.png                  # 4-panel executive summary dashboard preview
-│   ├── executive_summary.pdf          # 1–2 page executive brief (Big Idea, findings, impact, limits)
-│   ├── visual_report.pdf              # Technical & visual analytics report
-│   ├── slides.pdf                     # 8-slide executive presentation deck
-│   ├── stakeholder_summary.xlsx       # Filter-ready Excel summary workbook for business users
-│   └── eda_charts/                    # Supporting univariate, bivariate & segmentation PNGs
-├── cv/
-│   └── Paula_Ndirangu_CV.pdf          # Updated CV featuring Data Analytics Projects
-├── interview_prep.md                  # Technical Q&A and STAR behavioral interview responses
-├── mock_interview_reflection.md       # Mock interview feedback and 14-day practice plan
-├── requirements.txt                   # Python dependencies
-└── README.md                          # Project overview, setup instructions & portfolio links
-6. How to RunStep 1: Clone & Install Dependenciesgit clone https://github.com/thugs67/plp-capstone-Fintech-and-Mobile-Money--Paula--Ndirangu-.git
-cd plp-capstone-Fintech-and-Mobile-Money--Paula--Ndirangu-
-pip install -r requirements.txt
-Step 2: Execute the Cleaning, Audit & SQLite PipelineEnsure data/Business Funding.csv is placed in data/, then run:# 1. Run 6-dimension data quality audit, clean data, and load SQLite
-python src/01_cleaning.py
-
-# 2. Apply explicit SQL constraints, indexes, and analytical views
-python src/setup_sql.py
-
-# 3. Run structured EDA (univariate, bivariate & segmentation charts)
-python src/02_eda.py
-
-# 4. Execute SQL queries, KPI scorecard, and statistical hypothesis tests
-python src/03_analysis.py
-
-# 5. Build executive dashboard PNG and filterable stakeholder Excel workbook
-python src/build_reports.py
-
-Step 3: Interactive Exploration (Looker Studio, Jupyter & Excel)
-Explore the live interactive dashboard in Looker Studio using the link in Section 6 below.Open notebooks/01_cleaning.ipynb and notebooks/03_analysis.ipynb in JupyterLab, VS Code, or Google Colab to inspect interactive tables and statistical test outputs.
-Open reports/stakeholder_summary.xlsx in Microsoft Excel or Google Sheets to filter deals by Sector, Funding Stage, Market, or Ticket-Size Tier
-6. Executive Dashboard & Reports
-Live Interactive Dashboard (Looker Studio): Open Business Funding Executive DashboardStatic Repository Preview: reports/dashboard.pngExecutive Summary & Slide Deck: reports/executive_summary.pdf | reports/slides.pdf
-Interactive Stakeholder Workbook: reports/stakeholder_summary.xlsx7. 
-Author & Portfolio LinksAuthor: Paula T. Ndirangu — Junior Data Analyst & Functional Development Specialist
-Location: Nairobi, Kenya
+Hi, I'm Paula T. Ndirangu 👋
+Junior Data Analyst & Functional Development Specialist | 
+Nairobi, Kenya
+Python (pandas · NumPy · SciPy · Matplotlib) · SQL (SQLite · Window Functions · CTEs) · Looker Studio · Excel · Odoo ERPI bridge enterprise business process expertise (Odoo ERP, FinTech/SACCO UAT, and functional consulting) with end-to-end data analytics—turning raw operational and financial datasets into audit-verified SQLite warehouses, statistically validated insights, and self-service executive dashboards.
+🔗 Portfolio & Social LinksGitHub Profile: github.com/thugs67
+LinkedIn Profile: linkedin.com/in/paula-ndirangu
+LinkedIn Capstone Post: Read My Business Funding Analytics Capstone Summary on LinkedIn (replace with your direct post permalink once published)
+Live Looker Studio Dashboard: Open Interactive Business Funding Dashboard
 Email: ndirangupaula@gmail.com
-LinkedIn Profile: linkedin.com/in/paula-ndirangu 
-LinkedIn Capstone Post: Read Capstone Project Summary on LinkedIn (replace with direct post permalink once published)
-GitHub Profile: github.com/thugs67
-Pinned Portfolio Repositories:Business Funding & FinTech Capital Allocation Analytics (Capstone) — End-to-end Python, SQLite, SciPy, Looker Studio & Excel analytics pipeline.Additional Pinned Repository 2 — SQL & Data Quality Engineering (update slug with your second pinned repo)
-Additional Pinned Repository 3 — Geospatial & Business Intelligence Analysis (update slug with your third pinned repo)Date: December 2026
+📌 Pinned Repositories (Best Work)
+1. Business Funding & FinTech Capital Allocation Analytics (Capstone)Tech Stack: Python (pandas, numpy, scipy, matplotlib, openpyxl), SQLite, Looker Studio, Jupyter/ColabBusiness Impact: Built an automated six-dimension data quality audit and cleaning pipeline on Business Funding.csv, loaded normalized tables into an indexed SQLite warehouse, validated stage- and sector-driven ticket lift via non-parametric hypothesis tests ($p < 0.05$), and delivered a live Looker Studio dashboard, executive slide deck, and filterable Excel workbook.
+2. Key Artifacts:README.md — Full architecture, setup instructions, and key findingssql/queries.sql — Parameterized CTE, HAVING, JOIN, and window-function queries
+3. notebooks/03_analysis.ipynb — KPI scorecard with definitions and statistical hypothesis tests
+4. 2. SQL Data Quality Governance & Automated ETL Framework (Pin Repo #2 on GitHub & paste direct slug)Tech Stack: Python (pandas), SQLite (sqlite3), Automated Audit LoggingBusiness Impact: Reusable ingestion framework implementing a six-dimension data quality scorecard (Completeness, Uniqueness, Validity, Consistency, Accuracy, Timeliness) with surrogate primary-key generation, currency suffix parsing (K/M/B), and lineage tables (cleaning_audit_log).
+   3. 3. Geospatial & Business Intelligence Location Analytics (Pin Repo #3 on GitHub & paste direct slug)Tech Stack: Python, GIS / Geospatial Analysis, SQL, Data Visualization
+      4. Business Impact: Combines B.S. Geography & GIS specialization with spatial market segmentation and regional performance reporting to evaluate service coverage and ecosystem concentration.
+      5. 🗂️ Repository Organization StandardsEvery analytical repository in this portfolio follows a reproducible, stakeholder-ready layout:
+      6. ├── data/          # Raw & cleaned datasets, SQLite .db warehouse, and data/README.md (Provenance & Ethics)
+├── notebooks/     # Reproducible Jupyter / Google Colab notebooks (01_cleaning.ipynb, 03_analysis.ipynb)
+├── sql/           # Commented analytical SQL queries (CTEs, JOINs, GROUP BY HAVING, Window Functions)
+├── src/           # Modular, production-style Python scripts for cleaning, EDA, testing & report generation
+├── reports/       # Executive PDF brief, visual report, slide deck, dashboard.png & filterable .xlsx workbook
+├── requirements.txt
+└── README.md      # Business problem, key findings, tech stack, run commands & live dashboard link
+🛠️ Core Technical ToolkitDomainTools & Methods
+Programming & Analysis
+Python (pandas, NumPy, SciPy, Matplotlib, openpyxl), JupyterLab, Google ColabDatabases & SQLSQLite, Relational Schema Design, Indexing, CTEs, JOINs, GROUP BY / HAVING, Window Functions (DENSE_RANK, LAG, NTILE)BI & Executive Reporting
+Google Looker Studio, Microsoft Excel (AutoFilter, Pivot Tables, Formatting), Executive Storytelling
+Enterprise & DomainOdoo ERP (Sales, Inventory, CRM, Purchase, Delivery), FinTech/SACCO UAT, Geospatial Analysis (GIS)
